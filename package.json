@@ -1,0 +1,22 @@
+{
+  "name": "inventar-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "pnpm --parallel --stream dev",
+    "dev:api": "pnpm --filter @inventar/api dev",
+    "dev:web": "pnpm --filter @inventar/web dev",
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "typecheck": "pnpm --filter @inventar/shared build && pnpm -r typecheck",
+    "test": "pnpm --filter @inventar/api test",
+    "db:migrate": "pnpm --filter @inventar/api db:migrate",
+    "db:seed": "pnpm --filter @inventar/api db:seed",
+    "db:setup": "pnpm db:migrate && pnpm db:seed",
+    "db:local": "node scripts/local-pg.mjs"
+  },
+  "devDependencies": {
+    "embedded-postgres": "16.16.0-beta.19",
+    "typescript": "^5.8.2"
+  }
+}

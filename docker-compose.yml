@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: inventar-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-inventar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-inventar_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-inventar}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - inventar_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-inventar} -d ${POSTGRES_DB:-inventar}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  inventar_pgdata:
+    driver: local

@@ -1,0 +1,10 @@
+node_modules
+dist
+dev-dist
+.env
+.env.local
+.pgdata
+.storage
+*.tsbuildinfo
+.vite
+coverage

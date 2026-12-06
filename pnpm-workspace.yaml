@@ -1,0 +1,12 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  esbuild: true
+  "@embedded-postgres/windows-x64": true
+  protobufjs: true
+
+minimumReleaseAgeExclude:
+  - "@tanstack/query-core@5.108.6"
+  - "@tanstack/react-query@5.108.6"
